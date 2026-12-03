@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatic Google Review Texts for Med Spas | AutomaBuild</title>
+  <meta name="description" content="About an hour after each visit, your med spa clients who agreed to get texts receive a short message with your Google review link. Free setup, first month free, then $79 a month. Cancel anytime." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://automabuild.com/med-spa" />
+  <meta property="og:title" content="Automatic Google Review Texts for Med Spas | AutomaBuild" />
+  <meta property="og:description" content="Clients get a short Google review text about an hour after each visit. Free setup, first month free, then $79 a month." />
+  <link rel="canonical" href="https://automabuild.com/med-spa" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand: #4F6EF7;
+      --brand-light: #EEF1FE;
+      --brand-dark: #3A56E0;
+      --text-primary: #0A0F1E;
+      --text-secondary: #5A6478;
+      --text-muted: #94A3B8;
+      --bg: #FFFFFF;
+      --bg-soft: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E8ECF4;
+      --border-strong: #CBD5E1;
+      --shadow-sm: 0 1px 3px rgba(10,15,30,0.06);
+      --shadow-md: 0 4px 16px rgba(10,15,30,0.08), 0 2px 8px rgba(10,15,30,0.04);
+      --shadow-lg: 0 12px 40px rgba(10,15,30,0.1), 0 4px 16px rgba(10,15,30,0.06);
+      --shadow-brand: 0 8px 24px rgba(79,110,247,0.28);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --font-display: 'Sora', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --max-w: 1120px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-soft); }
+    ::-webkit-scrollbar-thumb { background: var(--brand-light); border-radius: 99px; }
+
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-sm { padding: 64px 0; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-display); font-size: 11px; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--brand); background: var(--brand-light);
+      padding: 6px 14px; border-radius: 99px; margin-bottom: 20px;
+    }
+    .tag::before { content:''; width:6px; height:6px; background:var(--brand); border-radius:50%; }
+
+    .section-title {
+      font-family: var(--font-display); font-size: clamp(26px, 4vw, 40px);
+      font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary);
+    }
+    .section-sub {
+      font-size: 17px; color: var(--text-secondary); margin-top: 14px;
+      max-width: 520px; line-height: 1.65;
+    }
+    .section-header { margin-bottom: 56px; }
+    .section-header.center { text-align: center; }
+    .section-header.center .section-sub { margin: 14px auto 0; }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-display); font-size: 15px; font-weight: 600;
+      padding: 14px 28px; border-radius: var(--radius-md);
+      cursor: pointer; transition: all 0.2s ease;
+      text-decoration: none; border: none; outline: none;
+    }
+    .btn-primary { background: var(--brand); color: #fff; box-shadow: var(--shadow-brand); }
+    .btn-primary:hover { background: var(--brand-dark); transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79,110,247,0.36); }
+    .btn-outline { background: transparent; color: var(--text-primary); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+    .btn-lg { padding: 16px 32px; font-size: 16px; }
+    .btn svg { width: 18px; height: 18px; transition: transform 0.2s; flex-shrink: 0; }
+    .btn:hover svg { transform: translateX(3px); }
+
+    /* NAVBAR */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow-sm); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: var(--font-display); font-size: 20px; font-weight: 700;
+      color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; background: var(--brand); border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(79,110,247,0.3);
+    }
+    .logo-mark svg { width: 18px; height: 18px; color: #fff; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+    .nav-links a {
+      font-size: 14px; font-weight: 500; color: var(--text-secondary);
+      text-decoration: none; padding: 8px 14px; border-radius: var(--radius-sm);
+      transition: all 0.15s;
+    }
+    .nav-links a:hover { color: var(--text-primary); background: var(--bg-soft); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-cta { padding: 10px 20px; font-size: 14px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all 0.3s; }
+    .mobile-menu { display: none; padding: 16px 24px 24px; border-top: 1px solid var(--border); }
+    .mobile-menu a { display: block; font-size: 16px; font-weight: 500; color: var(--text-secondary); text-decoration: none; padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .mobile-menu a:last-of-type { border-bottom: none; }
+    .mobile-menu .btn { width: 100%; justify-content: center; margin-top: 16px; }
+    @media(max-width:768px){.nav-links,.nav-actions{display:none;}.hamburger{display:flex;}.mobile-menu.open{display:block;}}
+
+    /* HERO */
+    .hero { position: relative; padding: 80px 0 72px; background: var(--bg); }
+    canvas#particles { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--brand-light); border: 1px solid rgba(79,110,247,0.2);
+      border-radius: 99px; padding: 6px 16px 6px 8px; margin-bottom: 28px;
+    }
+    .hero-badge .dot { width: 8px; height: 8px; background: var(--brand); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+    .hero-badge span { font-size: 13px; font-weight: 500; color: var(--brand); font-family: var(--font-display); }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(0.85);} }
+    .hero h1 {
+      font-family: var(--font-display); font-size: clamp(40px, 5.5vw, 68px);
+      font-weight: 800; line-height: 1.05; letter-spacing: -0.03em;
+      color: var(--text-primary); margin-bottom: 22px;
+    }
+    .hero h1 .accent { color: var(--brand); position: relative; display: inline-block; }
+    .hero h1 .accent::after {
+      content: ''; position: absolute; bottom: 2px; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--brand), rgba(79,110,247,0.25));
+      border-radius: 2px;
+    }
+    .hero-sub { font-size: 17px; line-height: 1.7; color: var(--text-secondary); margin-bottom: 36px; max-width: 500px; }
+    .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+    .guarantee-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 99px;
+      padding: 8px 16px; font-size: 13px; font-weight: 500; color: #166534;
+    }
+    .guarantee-badge svg { width: 15px; height: 15px; color: #16A34A; flex-shrink: 0; }
+    .hero-note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); margin-top: 12px; }
+    .hero-note svg { width: 14px; height: 14px; color: #4CAF50; flex-shrink: 0; }
+
+    /* HERO VISUAL */
+    .hero-visual { position: relative; }
+    .flow-card-wrapper { position: relative; padding: 24px 0; }
+    .flow-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-xl); padding: 28px;
+      box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+    }
+    .flow-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--brand), #818CF8, #A78BFA);
+    }
+    .flow-title {
+      font-family: var(--font-display); font-size: 12px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-muted); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .flow-title::before { content: ''; width: 6px; height: 6px; background: #4CAF50; border-radius: 50%; animation: pulse 1.5s infinite; }
+    .flow-nodes { display: flex; flex-direction: column; gap: 0; }
+    .flow-node {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: var(--radius-md);
+      border: 1px solid var(--border); background: var(--bg-soft);
+      transition: all 0.3s;
+    }
+    .flow-node.active { border-color: var(--brand); background: var(--brand-light); box-shadow: 0 0 0 3px rgba(79,110,247,0.1); }
+    .flow-node-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .flow-node-text { flex: 1; }
+    .flow-node-label { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--text-primary); }
+    .flow-node-sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .flow-node-status {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 99px;
+    }
+    .status-done { background: #DCFCE7; color: #166534; }
+    .status-running { background: var(--brand-light); color: var(--brand); }
+    .status-wait { background: var(--bg-soft); color: var(--text-muted); border: 1px solid var(--border); }
+    .flow-arrow {
+      display: flex; align-items: center; justify-content: flex-start;
+      padding: 4px 0 4px 22px; position: relative;
+    }
+    .flow-arrow-line {
+      width: 2px; height: 20px; background: linear-gradient(180deg, var(--brand), rgba(79,110,247,0.2));
+      position: relative; overflow: hidden;
+    }
+    .flow-arrow-dot {
+      position: absolute; width: 6px; height: 6px; background: var(--brand);
+      border-radius: 50%; left: -2px;
+      animation: flowDown 1.5s ease-in-out infinite;
+    }
+    @keyframes flowDown { 0%{top:-6px;opacity:0;}20%{opacity:1;}80%{opacity:1;}100%{top:20px;opacity:0;} }
+    .flow-stats {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 20px;
+    }
+    .flow-stat {
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 12px; text-align: center;
+    }
+    .flow-stat .fs-val { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--brand); }
+    .flow-stat .fs-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
+    .float-badge {
+      position: absolute; background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 10px 14px;
+      box-shadow: var(--shadow-md); font-size: 12px; font-weight: 600;
+      color: var(--text-primary); display: flex; align-items: center; gap: 8px;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+    .float-badge.fb1 { top: 0px; right: 20px; animation-delay: 0s; }
+    .float-badge.fb2 { bottom: 0px; left: 20px; animation-delay: 1.5s; }
+    @keyframes floatBadge { 0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);} }
+    .float-badge .fb-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* TOOLS STRIP */
+    .tools-strip { margin-top: 64px; padding-top: 40px; border-top: 1px solid var(--border); }
+    .tools-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 18px; }
+    .tools-list { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tool-pill {
+      display: flex; align-items: center; gap: 7px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      border-radius: 99px; padding: 7px 14px;
+      font-size: 13px; font-weight: 600; color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+    .tool-pill:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+    .tool-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* PROBLEM */
+    .problems { background: var(--bg-soft); }
+    .problems-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .problem-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px; transition: all 0.25s;
+    }
+    .problem-card:hover { border-color: rgba(79,110,247,0.3); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .problem-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 22px; }
+    .problem-card h3 { font-family: var(--font-display); font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 10px; }
+    .problem-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* SERVICES */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; align-items: start; }
+    .pricing-card {
+      background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl); padding: 36px 32px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+    }
+    .pricing-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: var(--brand);
+      background: linear-gradient(160deg, #0A0F1E 0%, #111827 100%);
+    }
+    .pricing-card.featured::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--brand), #818CF8);
+    }
+    .featured-badge { display: inline-block; background: var(--brand); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 12px; border-radius: 99px; margin-bottom: 20px; }
+    .pricing-tier { font-family: var(--font-display); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .pricing-card.featured .pricing-tier { color: rgba(255,255,255,0.5); }
+    .pricing-amount { display: flex; align-items: baseline; gap: 4px; margin-bottom: 8px; }
+    .pricing-amount .dollar { font-family: var(--font-display); font-size: 20px; font-weight: 600; color: var(--brand); margin-top: 4px; }
+    .pricing-card.featured .pricing-amount .dollar { color: #818CF8; }
+    .pricing-amount .price { font-family: var(--font-display); font-size: 52px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--text-primary); }
+    .pricing-card.featured .pricing-amount .price { color: #fff; }
+    .pricing-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 8px; line-height: 1.5; }
+    .pricing-card.featured .pricing-desc { color: rgba(255,255,255,0.6); }
+    .pricing-delivery { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--brand); background: var(--brand-light); padding: 4px 10px; border-radius: 99px; margin-bottom: 28px; }
+    .pricing-card.featured .pricing-delivery { background: rgba(79,110,247,0.2); color: #818CF8; }
+    .pricing-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
+    .pricing-card.featured .pricing-divider { background: rgba(255,255,255,0.1); }
+    .pricing-features { list-style: none; margin-bottom: 32px; }
+    .pricing-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: var(--text-secondary); padding: 7px 0; }
+    .pricing-card.featured .pricing-features li { color: rgba(255,255,255,0.75); }
+    .check { width: 18px; height: 18px; border-radius: 50%; background: rgba(79,110,247,0.1); color: var(--brand); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .pricing-card.featured .check { background: rgba(79,110,247,0.25); color: #818CF8; }
+    .check svg { width: 10px; height: 10px; }
+    .pricing-cta { display: block; text-align: center; padding: 14px; border-radius: var(--radius-md); font-family: var(--font-display); font-size: 15px; font-weight: 600; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; width: 100%; }
+    .pricing-cta-outline { background: var(--bg-soft); color: var(--text-primary); border: 1.5px solid var(--border); }
+    .pricing-cta-outline:hover { background: var(--brand-light); color: var(--brand); border-color: var(--brand); }
+    .pricing-cta-filled { background: var(--brand); color: #fff; box-shadow: var(--shadow-brand); }
+    .pricing-cta-filled:hover { background: var(--brand-dark); box-shadow: 0 8px 28px rgba(79,110,247,0.4); }
+
+    /* HOW IT WORKS */
+    .steps { background: var(--bg-soft); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; position: relative; }
+    .steps-grid::before { content: ''; position: absolute; top: 32px; left: calc(16.66% + 32px); right: calc(16.66% + 32px); height: 1px; background: linear-gradient(90deg, var(--brand), rgba(79,110,247,0.2), var(--brand)); opacity: 0.3; }
+    .step { padding: 16px 32px; text-align: center; }
+    .step-num { width: 64px; height: 64px; border-radius: 50%; background: var(--bg); border: 2px solid var(--brand); display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--brand); box-shadow: 0 0 0 8px var(--brand-light); position: relative; z-index: 1; }
+    .step h3 { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--text-primary); margin-bottom: 10px; }
+    .step p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; max-width: 240px; margin: 0 auto; }
+
+    /* ABOUT */
+    .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-card { background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; position: relative; overflow: hidden; }
+    .about-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--brand), #818CF8); }
+    .about-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--brand), #818CF8); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #fff; margin-bottom: 20px; box-shadow: 0 8px 20px rgba(79,110,247,0.3); }
+    .about-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .about-role { font-size: 13px; color: var(--brand); font-weight: 600; margin-bottom: 20px; }
+    .about-quote { font-size: 15px; color: var(--text-secondary); line-height: 1.7; font-style: italic; border-left: 3px solid var(--brand); padding-left: 16px; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+    .about-stat { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; }
+    .about-stat .stat-val { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--brand); line-height: 1; }
+    .about-stat .stat-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+    .about-text .section-sub { max-width: 100%; }
+    .about-text blockquote { margin-top: 28px; padding: 24px; background: var(--brand-light); border-radius: var(--radius-md); border-left: 4px solid var(--brand); }
+    .about-text blockquote p { font-size: 15px; color: var(--text-primary); line-height: 1.7; font-style: italic; }
+    .about-values { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+    .about-value { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+    .v-icon { width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--brand-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 15px; }
+
+    /* FAQ */
+    .faq { background: var(--bg); }
+    .faq-list { display: flex; flex-direction: column; gap: 0; max-width: 760px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      width: 100%; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 4px; gap: 16px; text-align: left;
+    }
+    .faq-q span { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .faq-icon { width: 28px; height: 28px; border-radius: 50%; background: var(--bg-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.3s; }
+    .faq-icon svg { width: 14px; height: 14px; color: var(--brand); transition: transform 0.3s; }
+    .faq-item.open .faq-icon { background: var(--brand-light); border-color: var(--brand); }
+    .faq-item.open .faq-icon svg { transform: rotate(45deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 200px; }
+    .faq-a p { font-size: 15px; color: var(--text-secondary); line-height: 1.7; padding: 0 4px 22px; }
+
+    /* CONTACT */
+    .contact { background: var(--bg-soft); }
+    .contact-inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    .contact-info h2 { font-family: var(--font-display); font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .contact-info h2 span { color: var(--brand); }
+    .contact-info p { font-size: 16px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 32px; }
+    .contact-promises { display: flex; flex-direction: column; gap: 16px; }
+    .promise { display: flex; align-items: flex-start; gap: 14px; }
+    .promise-icon { width: 40px; height: 40px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .promise-text strong { display: block; font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 2px; }
+    .promise-text span { font-size: 13px; color: var(--text-muted); }
+    .contact-email-alt { margin-top: 24px; padding: 16px 20px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); font-size: 14px; color: var(--text-secondary); }
+    .contact-email-alt a { color: var(--brand); font-weight: 600; text-decoration: none; }
+    .contact-email-alt a:hover { text-decoration: underline; }
+
+    .contact-form-wrap { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 40px; box-shadow: var(--shadow-md); }
+    .form-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--text-primary); margin-bottom: 6px; }
+    .form-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+    .form-group label span { color: var(--brand); }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 13px 16px; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+      background: var(--bg-soft); color: var(--text-primary); font-family: var(--font-body); font-size: 14px; transition: all 0.2s; outline: none; appearance: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--brand); background: var(--bg); box-shadow: 0 0 0 4px rgba(79,110,247,0.1); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; padding: 16px; background: var(--brand); color: #fff; border: none; border-radius: var(--radius-md); font-family: var(--font-display); font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-brand); }
+    .form-submit:hover { background: var(--brand-dark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(79,110,247,0.36); }
+    .form-submit svg { width: 18px; height: 18px; }
+    .form-note { text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+    /* FOOTER */
+    footer { background: #0A0F1E; color: rgba(255,255,255,0.6); padding: 48px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 18px; font-weight: 700; color: #fff; text-decoration: none; }
+    .footer-logo .logo-mark { width: 30px; height: 30px; background: var(--brand); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .footer-logo .logo-mark svg { width: 16px; height: 16px; color: #fff; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 14px; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-email { font-size: 14px; color: var(--brand); font-weight: 500; text-decoration: none; }
+    .footer-email:hover { text-decoration: underline; }
+
+    /* ANIMATIONS */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-d1 { transition-delay: 0.1s; }
+    .fade-up-d2 { transition-delay: 0.2s; }
+    .fade-up-d3 { transition-delay: 0.3s; }
+
+    /* MED SPA OFFER */
+    .medspa { background: var(--brand-light); padding: 72px 0; }
+    .medspa-card { background: var(--bg-card); border: 1px solid rgba(79,110,247,0.18); border-radius: var(--radius-xl); padding: 44px; box-shadow: var(--shadow-md); }
+    .medspa-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+    .medspa .tag { margin-bottom: 16px; }
+    .medspa-title { font-family: var(--font-display); font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+    .medspa-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.65; margin-top: 14px; }
+    .medspa-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; padding: 12px 16px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .medspa-flow svg { width: 14px; height: 14px; color: var(--brand); flex-shrink: 0; }
+    .medspa-price { margin-top: 18px; font-size: 15px; color: var(--text-secondary); }
+    .medspa-price strong { color: var(--text-primary); font-weight: 600; }
+    .medspa-example-label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .medspa-bubble { background: var(--bg-soft); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius-md); padding: 18px 20px; font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+    .medspa-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .medspa-note { font-size: 14px; color: var(--text-muted); }
+    .medspa-form-wrap { margin-top: 24px; }
+    .medspa-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+    .medspa-form-wrap .form-submit { width: auto; padding: 14px 28px; font-size: 15px; }
+    .medspa-form-wrap .form-note { justify-content: flex-start; }
+    @media(max-width:900px){
+      .medspa-grid { grid-template-columns: 1fr; gap: 28px; }
+      .medspa-fields { grid-template-columns: 1fr; }
+    }
+    @media(max-width:768px){
+      .medspa { padding: 48px 0; }
+      .medspa-card { padding: 28px 22px; border-radius: var(--radius-lg); }
+      .medspa-cta .btn { width: 100%; justify-content: center; text-align: center; padding: 14px 18px; line-height: 1.3; }
+      .medspa-form-wrap .form-submit { width: 100%; }
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-visual { max-width: 480px; margin: 0 auto; }
+      .about-inner { grid-template-columns: 1fr; gap: 48px; }
+      .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media(max-width:768px){
+      .section { padding: 72px 0; }
+      .problems-grid { grid-template-columns: 1fr; gap: 16px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 20px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .steps-grid::before { display: none; }
+      .step { padding: 16px; }
+      .hero h1 { font-size: 40px; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+      .btn-lg { width: 100%; justify-content: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+<style>
+  .ms-page-top { padding-top: 8px; }
+  .ms-steps { padding: 72px 0; }
+  .ms-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .ms-step { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+  .ms-step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-light); color: var(--brand); font-family: var(--font-display); font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+  .ms-step h3 { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .ms-step p { font-size: 15px; color: var(--text-secondary); }
+  .ms-faq { background: var(--bg-soft); padding: 72px 0; }
+  .ms-faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .ms-faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 20px 22px; }
+  .ms-faq-item h3 { font-family: var(--font-display); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .ms-faq-item p { font-size: 15px; color: var(--text-secondary); }
+  .ms-about { padding: 64px 0; text-align: center; }
+  .ms-about p { max-width: 620px; margin: 12px auto 0; font-size: 16px; color: var(--text-secondary); }
+  .ms-about a { color: var(--brand); font-weight: 600; text-decoration: none; }
+  @media(max-width:768px){ .ms-steps-grid { grid-template-columns: 1fr; } .ms-steps, .ms-faq { padding: 48px 0; } .medspa { padding: 24px 0 48px; } }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">
+        <div class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        AutomaBuild
+      </a>
+      <a href="#medspaFormWrap" class="btn btn-primary nav-cta">Check if it works</a>
+    </div>
+  </div>
+</nav>
+
+<div class="ms-page-top"></div>
+<!-- MED SPA OFFER -->
+<section class="medspa" id="med-spa">
+  <div class="container">
+    <div class="medspa-card fade-up">
+      <div class="medspa-grid">
+        <div class="medspa-left">
+          <div class="tag">For med spas</div>
+          <h1 class="medspa-title">Send Google review requests automatically</h1>
+          <p class="medspa-sub">About an hour after a visit, clients who agreed to get texts receive a short message with your Google review link.</p>
+          <div class="medspa-flow" aria-label="How it works">
+            <span>Visit ends</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Wait about an hour</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Send review text</span>
+          </div>
+          <p class="medspa-price"><strong>Free setup, first month free,</strong> then $79 a month. Cancel anytime.</p>
+        </div>
+        <div class="medspa-right">
+          <div class="medspa-example-label">Example text a client receives</div>
+          <div class="medspa-bubble">Hi Sarah, thanks for coming in to [Your Spa] today. Hope you love your results. If you have 30 seconds, would you leave us a Google review? It helps other people find us. [your Google review link]<br/><br/>Reply STOP to opt out</div>
+        </div>
+      </div>
+
+      <div class="medspa-cta">
+        <button type="button" class="btn btn-primary" id="medspaBtn" aria-expanded="false" aria-controls="medspaFormWrap">
+          Check if it works with my booking system
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="medspa-note">Tell me which system you use. No call needed.</p>
+      </div>
+
+      <div class="medspa-form-wrap" id="medspaFormWrap">
+        <form name="med-spa-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="med-spa-check" />
+          <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+          <div class="medspa-fields">
+            <div class="form-group">
+              <label for="ms-system">Booking system <span>*</span></label>
+              <input type="text" id="ms-system" name="booking_system" placeholder="e.g. Vagaro, Boulevard, Mindbody" required />
+            </div>
+            <div class="form-group">
+              <label for="ms-email">Your email <span>*</span></label>
+              <input type="email" id="ms-email" name="email" placeholder="you@yourspa.com" required />
+            </div>
+            <div class="form-group">
+              <label for="ms-spa">Spa name (optional)</label>
+              <input type="text" id="ms-spa" name="spa_name" placeholder="Your spa's name" />
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Check my booking system</button>
+          <p class="form-note">I'll reply by email within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="ms-steps">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">How it works</div>
+      <h2 class="section-title">Set up once. Then it runs by itself.</h2>
+    </div>
+    <div class="ms-steps-grid">
+      <div class="ms-step"><div class="ms-step-num">1</div><h3>Tell me your booking system</h3><p>Use the short form above. I check if it works with the review texts. No call needed.</p></div>
+      <div class="ms-step"><div class="ms-step-num">2</div><h3>I set it up for free</h3><p>I add your Google review link and your spa's name to the text.</p></div>
+      <div class="ms-step"><div class="ms-step-num">3</div><h3>Clients get the text</h3><p>About an hour after a visit, clients who agreed to get texts receive it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ms-faq">
+  <div class="container">
+    <div class="section-header center">
+      <div class="tag">Questions</div>
+      <h2 class="section-title">Simple answers</h2>
+    </div>
+    <div class="ms-faq-list">
+      <div class="ms-faq-item"><h3>What does it cost?</h3><p>Free setup, first month free, then $79 a month. Cancel anytime.</p></div>
+      <div class="ms-faq-item"><h3>Who gets the texts?</h3><p>Only clients who agreed to get texts from your spa. Every text ends with "Reply STOP to opt out".</p></div>
+      <div class="ms-faq-item"><h3>Do I need a call?</h3><p>No. Everything happens by email.</p></div>
+      <div class="ms-faq-item"><h3>Will it work with my booking system?</h3><p>Tell me which one you use in the form above, and I'll reply by email within 24 hours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ms-about">
+  <div class="container">
+    <div class="tag">Who I am</div>
+    <h2 class="section-title">Hi, I'm Raman</h2>
+    <p>I run AutomaBuild and build automations for small businesses. Questions? Email me at <a href="mailto:raman@automabuild.com">raman@automabuild.com</a>.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <a href="/" class="footer-logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        AutomaBuild
+      </a>
+      <div class="footer-links">
+        <a href="/#services">Services</a>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#about">About</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#contact">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+      </div>
+      <a href="mailto:raman@automabuild.com" class="footer-email">raman@automabuild.com</a>
+      <p class="footer-copy">© 2026 AutomaBuild. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+const medspaBtn = document.getElementById('medspaBtn');
+const medspaWrap = document.getElementById('medspaFormWrap');
+function goToForm(e) {
+  if (e) e.preventDefault();
+  medspaWrap.hidden = false;
+  window.scrollTo({ top: medspaWrap.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+  setTimeout(() => document.getElementById('ms-system').focus({ preventScroll: true }), 400);
+}
+if (medspaBtn && medspaWrap) medspaBtn.addEventListener('click', goToForm);
+document.querySelectorAll('a[href="#medspaFormWrap"]').forEach(a => a.addEventListener('click', goToForm));
+document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+</script>
+</body>
+</html>
