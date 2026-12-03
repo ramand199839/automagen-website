@@ -405,6 +405,36 @@
     .fade-up-d2 { transition-delay: 0.2s; }
     .fade-up-d3 { transition-delay: 0.3s; }
 
+    /* MED SPA OFFER */
+    .medspa { background: var(--brand-light); padding: 72px 0; }
+    .medspa-card { background: var(--bg-card); border: 1px solid rgba(79,110,247,0.18); border-radius: var(--radius-xl); padding: 44px; box-shadow: var(--shadow-md); }
+    .medspa-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+    .medspa .tag { margin-bottom: 16px; }
+    .medspa-title { font-family: var(--font-display); font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); }
+    .medspa-sub { font-size: 17px; color: var(--text-secondary); line-height: 1.65; margin-top: 14px; }
+    .medspa-flow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 22px; padding: 12px 16px; background: var(--bg-soft); border: 1px solid var(--border); border-radius: var(--radius-md); font-family: var(--font-display); font-size: 14px; font-weight: 600; color: var(--text-primary); }
+    .medspa-flow svg { width: 14px; height: 14px; color: var(--brand); flex-shrink: 0; }
+    .medspa-price { margin-top: 18px; font-size: 15px; color: var(--text-secondary); }
+    .medspa-price strong { color: var(--text-primary); font-weight: 600; }
+    .medspa-example-label { font-family: var(--font-display); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .medspa-bubble { background: var(--bg-soft); border: 1px solid var(--border); border-left: 4px solid var(--brand); border-radius: var(--radius-md); padding: 18px 20px; font-size: 15px; line-height: 1.6; color: var(--text-primary); }
+    .medspa-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .medspa-note { font-size: 14px; color: var(--text-muted); }
+    .medspa-form-wrap { margin-top: 24px; }
+    .medspa-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
+    .medspa-form-wrap .form-submit { width: auto; padding: 14px 28px; font-size: 15px; }
+    .medspa-form-wrap .form-note { justify-content: flex-start; }
+    @media(max-width:900px){
+      .medspa-grid { grid-template-columns: 1fr; gap: 28px; }
+      .medspa-fields { grid-template-columns: 1fr; }
+    }
+    @media(max-width:768px){
+      .medspa { padding: 48px 0; }
+      .medspa-card { padding: 28px 22px; border-radius: var(--radius-lg); }
+      .medspa-cta .btn { width: 100%; justify-content: center; text-align: center; }
+      .medspa-form-wrap .form-submit { width: 100%; }
+    }
+
     /* RESPONSIVE */
     @media(max-width:1024px){
       .hero-inner { grid-template-columns: 1fr; gap: 48px; }
@@ -557,6 +587,64 @@
         <div class="tool-pill"><span class="tool-dot" style="background:#4285F4"></span>Google Workspace</div>
         <div class="tool-pill"><span class="tool-dot" style="background:#000"></span>Notion</div>
         <div class="tool-pill"><span class="tool-dot" style="background:#36C5F0"></span>Slack</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MED SPA OFFER -->
+<section class="medspa" id="med-spa">
+  <div class="container">
+    <div class="medspa-card fade-up">
+      <div class="medspa-grid">
+        <div class="medspa-left">
+          <div class="tag">For med spas</div>
+          <h2 class="medspa-title">Send Google review requests automatically</h2>
+          <p class="medspa-sub">About an hour after a visit, clients who agreed to get texts receive a short message with your Google review link.</p>
+          <div class="medspa-flow" aria-label="How it works">
+            <span>Visit ends</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Wait about an hour</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+            <span>Send review text</span>
+          </div>
+          <p class="medspa-price"><strong>Free setup, first month free,</strong> then $79 a month. Cancel anytime.</p>
+        </div>
+        <div class="medspa-right">
+          <div class="medspa-example-label">Example text a client receives</div>
+          <div class="medspa-bubble">Hi Sarah, thanks for coming in to [Your Spa] today. Hope you love your results. If you have 30 seconds, would you leave us a Google review? It helps other people find us. [your Google review link]<br/><br/>Reply STOP to opt out</div>
+        </div>
+      </div>
+
+      <div class="medspa-cta">
+        <button type="button" class="btn btn-primary" id="medspaBtn" aria-expanded="false" aria-controls="medspaFormWrap">
+          Check if it works with my booking system
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="medspa-note">Tell me which system you use. No call needed.</p>
+      </div>
+
+      <div class="medspa-form-wrap" id="medspaFormWrap" hidden>
+        <form name="med-spa-check" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="med-spa-check" />
+          <p hidden><label>Leave this empty: <input name="bot-field" /></label></p>
+          <div class="medspa-fields">
+            <div class="form-group">
+              <label for="ms-system">Booking system <span>*</span></label>
+              <input type="text" id="ms-system" name="booking_system" placeholder="e.g. Vagaro, Boulevard, Mindbody" required />
+            </div>
+            <div class="form-group">
+              <label for="ms-email">Your email <span>*</span></label>
+              <input type="email" id="ms-email" name="email" placeholder="you@yourspa.com" required />
+            </div>
+            <div class="form-group">
+              <label for="ms-spa">Spa name (optional)</label>
+              <input type="text" id="ms-spa" name="spa_name" placeholder="Your spa's name" />
+            </div>
+          </div>
+          <button type="submit" class="form-submit">Check my booking system</button>
+          <p class="form-note">I'll reply by email within 24 hours.</p>
+        </form>
       </div>
     </div>
   </div>
@@ -906,6 +994,18 @@ if(nodes.length) {
     else { s.className='flow-node-status status-done'; s.textContent='Done'; }
     current = (current + 1) % nodes.length;
   }, 2000);
+}
+
+// Med spa form reveal
+const medspaBtn = document.getElementById('medspaBtn');
+const medspaWrap = document.getElementById('medspaFormWrap');
+if (medspaBtn && medspaWrap) {
+  medspaBtn.addEventListener('click', () => {
+    medspaWrap.hidden = false;
+    medspaBtn.setAttribute('aria-expanded', 'true');
+    window.scrollTo({ top: medspaWrap.getBoundingClientRect().top + window.scrollY - 100, behavior: 'smooth' });
+    setTimeout(() => document.getElementById('ms-system').focus({ preventScroll: true }), 400);
+  });
 }
 
 // Canvas particles
